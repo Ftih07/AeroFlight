@@ -43,9 +43,10 @@ class GoogleController extends Controller
             return redirect()->route('two-factor.login');
         }
 
-        // Kalau nggak ada 2FA, langsung login dan masuk ke Dashboard Customer
+        // Kalau nggak ada 2FA, langsung login. Arahkan ke halaman sebelum login
+        // (sama seperti login email/password Fortify), atau ke beranda.
         Auth::login($user, true);
 
-        return redirect()->route('dashboard');
+        return redirect()->intended(config('fortify.home'));
     }
 }
